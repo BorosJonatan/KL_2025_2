@@ -53,6 +53,10 @@ public function handle(): void
                 $filmController = new FilmController();
                 $filmController->index();
                 break;
+            case '/films/create':
+                $filmController = new FilmController();
+                $filmController->create();
+                break;
             default:
                 $this->notFound();
 
@@ -66,6 +70,14 @@ public function handle(): void
 
         switch ($requestUri) {
             case '/films':
+                // If this POST contains a rating, handle it via the controller index (which processes ratings),
+                // otherwise treat as a create/save of a film.
+                if (isset($_POST['rating']) && isset($_POST['film_id'])) {
+                    $filmController = new FilmController();
+                    $filmController->index();
+                    break;
+                }
+
                 if (!empty($data)) {
                     $filmController = new FilmController();
                     $filmController->save($data);

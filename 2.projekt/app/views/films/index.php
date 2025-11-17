@@ -33,7 +33,7 @@ foreach ($films as $film) {
                 <td>{$stars} ({$avgRating})</td>
                 <td><img src="{$film->picts}" style="width:128px;height:156px;"></td>
                 <td>
-                    <form method="POST" action="../../Rate/save_rate.php">
+                    <form method="POST" action="/films">
                     <input type="hidden" name="film_id" value="{$film->id}">
                     <select name="rating">
                         <option value="1">★☆☆☆☆</option>
@@ -61,33 +61,35 @@ foreach ($films as $film) {
 }
 
 $html = <<<HTML
-        <table id='admin-films-table' class='admin-films-table'>
-            <thead>
-                <tr>
-                    <th>#</th>
-                    <th>Név</th>
-                    <th>Korhatár</th>
-                    <th>Stúdio</th>
-                    <th>Rendező</th>
-                    <th>Kategória</th>
-                    <th>Nyelv</th>
-                    <th>Szereplők</th>
-                    <th>Felirat?</th>
-                    <th>Leírás</th>
-                    <th>Értékelés</th>
-                    <th>Borító</th>
-                    <th>Értékelő</th>
-                    <th>
-                        <form method='post' action='/films/create'>
-                            <button class="btn btn-primary" type="submit" name='btn-plus' title='Új'>Új</button>
-                        </form>
-                    </th>
-                </tr>
-            </thead>
-             <tbody>%s</tbody>
-            <tfoot>
-            </tfoot>
-        </table>
+        <div class="table-wrapper">
+            <table id='admin-films-table' class='admin-films-table'>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Név</th>
+                        <th>Korhatár</th>
+                        <th>Stúdio</th>
+                        <th>Rendező</th>
+                        <th>Kategória</th>
+                        <th>Nyelv</th>
+                        <th>Szereplők</th>
+                        <th>Felirat?</th>
+                        <th>Leírás</th>
+                        <th>Értékelés</th>
+                        <th>Borító</th>
+                        <th>Értékelő</th>
+                        <th>
+                            <form method='post' action='/films/create'>
+                                <button class="btn btn-primary" type="submit" name='btn-plus' title='Új'>Új</button>
+                            </form>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>%s</tbody>
+                <tfoot>
+                </tfoot>
+            </table>
+        </div>
         HTML;
 
 echo sprintf($html, $tableBody);

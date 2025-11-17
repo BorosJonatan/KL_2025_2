@@ -2,6 +2,8 @@
 namespace App\Controllers;
 use App\Models\Film;
 use App\Views\Display;
+use App\Database\Database;
+
 
 class FilmController extends Controller {
 
@@ -25,13 +27,17 @@ class FilmController extends Controller {
             $filters['category'] = trim($_GET['category']); // can be id or name
         }
 
-        if(isset($_POST['rating'])){
+        if (isset($_POST['rating'])) {
             $film_id = (int)($_POST["film_id"] ?? 0);
             $rating = (int)($_POST["rating"] ?? 0);
-            if ($film_id > 0 && $rating >=1 && $rating <= 5){
+            if ($film_id > 0 && $rating >= 1 && $rating <= 5) {
                 $sql = "INSERT INTO film_ratings (film_id, rating) VALUES (:film_id, :rating)";
-                $this->model->db->execSql()($sql, ['film_id' => $film_id, 'rating' => $rating]);
+                $db = new Database(["host" => "localhost", "user" => "root", "password" => "", "database" => "films"]);
+                $db->execSql($sql, ['film_id' => $film_id, 'rating' => $rating]);
             }
+            // After handling rating, redirect back to list to avoid falling through to save/create logic
+            $this->redirect('/films');
+            return;
         }
 
         $films = $this->model->allWithRelations(['order_by' => ['name'], 'direction' => ['DESC']], $filters);

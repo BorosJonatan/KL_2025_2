@@ -4,7 +4,6 @@ html,body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe
 
 /* Container */
 .container {
-  max-width: 1200px;
   margin: 1.25rem auto;
   padding: 1rem;
   background: #fff;
@@ -91,13 +90,30 @@ form[method="get"] a { background:transparent; color:#0b74de; border:1px solid #
 .admin-films-table th:nth-child(1), .admin-films-table td:nth-child(1) { width:48px; text-align:center; }
 .admin-films-table th:nth-child(9), .admin-films-table td:nth-child(9) { width:80px; text-align:center; }
 
+/* helper to align action cell to the right when needed */
+.float-right { text-align: right; }
+
+/* header form (new 'Új' button) should not stretch the header */
+.admin-films-table thead th form { display:inline-block; margin:0; }
+.admin-films-table thead th form button { padding:0.45rem 0.7rem; }
+
+/* rating select/button styling inside table */
+.admin-films-table td select { padding:0.35rem 0.45rem; border:1px solid #d6dbe4; border-radius:6px; background:#fff; }
+.admin-films-table td form { display:inline-flex; gap:0.4rem; align-items:center; }
+.admin-films-table td form button { padding:0.35rem 0.55rem; border-radius:5px; background:#0b74de; color:#fff; border:0; cursor:pointer; }
+
+/* ensure images scale nicely and don't break layout */
+.admin-films-table tbody td img { max-width:128px; height:auto; display:block; }
+
 /* Actions (edit/delete) */
 .flex { display:flex; gap:0.4rem; align-items:center; }
 .flex form { margin:0; }
 .flex button {
-  background:#0b74de; color:#fff; border:0; padding:0.4rem 0.6rem; border-radius:5px; cursor:pointer; font-size:0.85rem;
+  background:transparent; color:inherit; border:0; padding:0; cursor:pointer; font-size:0.85rem;
 }
-.flex button[name="btn-del"] { background:#d9534f; }
+.flex .btn { display:inline-flex; align-items:center; gap:0.4rem; padding:0.35rem 0.6rem; border-radius:6px; }
+.flex .btn.btn-primary { background:#0b74de; color:#fff; }
+.flex .btn.btn-danger { background:#d9534f; color:#fff; }
 .flex button i { margin-right:0.3rem; }
 
 /* Forms (create/edit) */
@@ -130,9 +146,67 @@ footer { margin-top:1rem; text-align:center; color:#6b7280; font-size:0.85rem; }
   .admin-films-table td:nth-of-type(8):before { content:"Szereplők"; }
   .admin-films-table td:nth-of-type(9):before { content:"Felirat?"; }
   .admin-films-table td:nth-of-type(10):before { content:"Leírás"; }
-  .admin-films-table td:nth-of-type(11):before { content:"Műveletek"; }
+  .admin-films-table td:nth-of-type(11):before { content:"Értékelés"; }
+  .admin-films-table td:nth-of-type(12):before { content:"Borító"; }
+  .admin-films-table td:nth-of-type(13):before { content:"Értékelő"; }
+  .admin-films-table td:nth-of-type(14):before { content:"Műveletek"; }
 }
 
 /* Small helpers */
 .small { font-size:0.85rem; color:#6b7280; }
 .badge { display:inline-block; padding:0.15rem 0.5rem; border-radius:999px; background:#eef2ff; color:#0b74de; font-weight:600; font-size:0.8rem; }
+
+/* --- TABLE WIDTH FIX --- */
+
+/* Scroll container so the table never breaks layout */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Force table to respect available width */
+.admin-films-table {
+  table-layout: fixed;
+}
+
+/* Prevent long text from making columns huge */
+.admin-films-table td,
+.admin-films-table th {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Make only certain columns compact */
+.admin-films-table th:nth-child(1),
+.admin-films-table td:nth-child(1) {
+  width: 45px;
+}
+
+.admin-films-table th:nth-child(3),
+.admin-films-table td:nth-child(3),
+.admin-films-table th:nth-child(9),
+.admin-films-table td:nth-child(9) {
+  width: 60px;
+  text-align: center;
+}
+
+/* Image column compact */
+.admin-films-table th:nth-child(12),
+.admin-films-table td:nth-child(12) {
+  width: 110px;
+}
+
+/* Reduce width of actor, description, and category columns */
+.admin-films-table th:nth-child(8),
+.admin-films-table td:nth-child(8) {
+  max-width: 180px;
+}
+
+.admin-films-table th:nth-child(10),
+.admin-films-table td:nth-child(10) {
+  max-width: 220px;
+}
+
+/* Keep buttons/selects EXACTLY the same look you already have */
